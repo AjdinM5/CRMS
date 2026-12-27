@@ -6,8 +6,10 @@ import org.bson.types.ObjectId;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
-import static com.mongodb.client.model.Updates.*;
+import static com.mongodb.client.model.Updates.combine;
+import static com.mongodb.client.model.Updates.set;
 
 public class CriminalRecordService {
 
@@ -18,9 +20,13 @@ public class CriminalRecordService {
     }
 
     public CriminalRecord addRecord(CriminalRecord record) {
-        criminalRecordRepository.save(record);
-        return record;
+    if (record.getRecordId() == null || record.getRecordId().isEmpty()) {
+        record.setRecordId(UUID.randomUUID().toString());
     }
+
+    criminalRecordRepository.save(record);
+    return record;
+}
 
     public List<CriminalRecord> getAllRecords() {
         return criminalRecordRepository.findAll();
