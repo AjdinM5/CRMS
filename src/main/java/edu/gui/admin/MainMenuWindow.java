@@ -1,8 +1,10 @@
 package edu.gui.admin;
 
 import edu.gui.LoginWindow;
+import edu.gui.crimes.CrimeWindow;
 import edu.gui.records.AddCriminalWindow;
 import edu.gui.records.EditRecordsWindow;
+import edu.gui.records.ViewAllRecordsWindow;
 
 import javax.swing.*;
 import java.awt.*;
@@ -43,16 +45,16 @@ public class MainMenuWindow extends JFrame {
                 + role + "</b></p></html>", SwingConstants.CENTER);
         mainPanel.add(welcomeLabel, BorderLayout.NORTH);
 
-        addButton(buttonPanel, "View All Criminal Records", e -> uskoro());
-        addButton(buttonPanel, "View All Crime Records", e -> uskoro());
+        addButton(buttonPanel, "View All Criminal Records", e -> new ViewAllRecordsWindow().setVisible(true));
+        addButton(buttonPanel, "View All Crime Records", e -> new CrimeWindow(role).setVisible(true));
         addButton(buttonPanel, "View All Complaints", e -> uskoro());
         addButton(buttonPanel, "View All Charge Sheets", e -> uskoro());
         addButton(buttonPanel, "View All Prisoners", e -> uskoro());
         addButton(buttonPanel, "Crime Mapping", e -> uskoro());
 
         if (role.equalsIgnoreCase("Admin")) {
-            addButton(buttonPanel, "Add/Remove Users", e -> uskoro());
-            addButton(buttonPanel, "Assign Roles & Activate Users", e -> uskoro());
+            addButton(buttonPanel, "Add/Remove Users", e -> new AddRemoveUserWindow(username).setVisible(true));
+            addButton(buttonPanel, "Assign Roles & Activate Users", e -> new AssignRoleWindow().setVisible(true));
             addButton(buttonPanel, "Add Criminal Record", e -> new AddCriminalWindow().setVisible(true));
         }
         if (role.equalsIgnoreCase("Detective") || role.equalsIgnoreCase("Admin")) {
@@ -76,8 +78,8 @@ public class MainMenuWindow extends JFrame {
         panel.add(button);
     }
     private void uskoro() {
-        JOptionPane.showMessageDialog(this, "Funkcionalnost dolazi u Vjezbi 4.");
-    }
+JOptionPane.showMessageDialog(this, "Funkcionalnost dolazi za domacu zadacu.");
+}
     private void logout() {
         int confirm = JOptionPane.showConfirmDialog(this,
                 "Are you sure you want to log out?",

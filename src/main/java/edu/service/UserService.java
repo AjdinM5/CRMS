@@ -80,4 +80,16 @@ public boolean deleteUser(String username) {
 public List<User> getAllUsers() {
     return userRepository.findAll();
 }
-} 
+
+
+public boolean changePassword(String username, String newPlainTextPassword) {
+    if (userRepository.findByUsername(username).isEmpty()) {
+        System.out.println("Password change failed: User '" + username + "' not found.");
+        return false;
+    }
+    userRepository.updatePasswordHash(username,
+            PasswordUtil.hashPassword(newPlainTextPassword));
+    System.out.println("Password changed for user '" + username + "'.");
+    return true;
+}
+}
